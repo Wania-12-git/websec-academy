@@ -2,20 +2,15 @@
 const express = require("express");
 
 const app = express();
-
 const PORT = 3000;
 
 // Middleware
 app.use(express.json());
 
-// First API endpoint
-app.get("/api/health", (req, res) => {
-    res.status(200).json({
-        status: "success",
-        message: "WebSec Academy API is running! Version 2",
-        timestamp: new Date().toISOString()
-    });
-});
+// Routes
+const healthRoutes = require("./routes/healthRoutes");
+
+app.use("/api/health", healthRoutes);
 
 // Start server
 app.listen(PORT, () => {

@@ -5,7 +5,10 @@ const app = express();
 const PORT = 3000;
 
 // Middleware
+const requestLogger = require("./middleware/requestLogger");
+
 app.use(express.json());
+app.use(requestLogger);
 
 // Routes
 const healthRoutes = require("./routes/healthRoutes");

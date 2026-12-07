@@ -6,14 +6,18 @@ const PORT = 3000;
 
 // Middleware
 const requestLogger = require("./middleware/requestLogger");
-
+const notFound = require("./middleware/notFound");
 app.use(express.json());
 app.use(requestLogger);
 
 // Routes
 const healthRoutes = require("./routes/healthRoutes");
-
 app.use("/api/health", healthRoutes);
+
+// Handle nonexistent routes
+app.use(notFound);
+
+// Handle application errors
 const errorHandler = require("./middleware/errorHandler");
 app.use(errorHandler);
 

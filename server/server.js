@@ -14,6 +14,8 @@ app.use(requestLogger);
 const healthRoutes = require("./routes/healthRoutes");
 
 app.use("/api/health", healthRoutes);
+const errorHandler = require("./middleware/errorHandler");
+app.use(errorHandler);
 
 // Start server
 app.listen(PORT, () => {

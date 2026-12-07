@@ -12,7 +12,7 @@ app.use(express.json());
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         status: "success",
-        message: "WebSec Academy API is running!",
+        message: "WebSec Academy API is running! Version 2",
         timestamp: new Date().toISOString()
     });
 });

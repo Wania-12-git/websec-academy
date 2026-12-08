@@ -1,4 +1,3 @@
-
 const getHealth = (req, res) => {
     res.status(200).json({
         status: "success",
@@ -7,6 +6,4 @@ const getHealth = (req, res) => {
     });
 };
 
-module.exports = {
-    getHealth
-};
+module.exports = { getHealth };

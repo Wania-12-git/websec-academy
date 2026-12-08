@@ -1,4 +1,3 @@
-
 const { z } = require("zod");
 
 const registrationSchema = z.object({
@@ -16,7 +15,8 @@ const registrationSchema = z.object({
     password: z.string()
         .min(12, "Password must be at least 12 characters")
         .refine(
-            (password) => Buffer.byteLength(password, "utf8") <= 72,
+            (password) =>
+                Buffer.byteLength(password, "utf8") <= 72,
             "Password must not exceed 72 UTF-8 bytes"
         )
 }).strict();

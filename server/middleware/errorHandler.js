@@ -1,12 +1,13 @@
-
 const errorHandler = (err, req, res, next) => {
     console.error("Application error:", err);
 
+    const possibleStatus = err.statusCode || err.status;
+
     const statusCode =
-        Number.isInteger(err.statusCode) &&
-        err.statusCode >= 400 &&
-        err.statusCode <= 599
-            ? err.statusCode
+        Number.isInteger(possibleStatus) &&
+        possibleStatus >= 400 &&
+        possibleStatus <= 599
+            ? possibleStatus
             : 500;
 
     const message =

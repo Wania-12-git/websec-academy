@@ -1,16 +1,13 @@
-
 const bcrypt = require("bcrypt");
 const pool = require("../config/database");
 
+// REGISTER
 const register = async (req, res, next) => {
     try {
         const { name, email, password } = req.body;
 
-        // Hash the password before storing it.
         const passwordHash = await bcrypt.hash(password, 12);
 
-        // Insert using parameterized SQL.
-        // The database assigns the default role: student.
         const result = await pool.query(
             `INSERT INTO users (name, email, password_hash)
              VALUES ($1, $2, $3)
@@ -23,6 +20,7 @@ const register = async (req, res, next) => {
             message: "Account created successfully",
             user: result.rows[0]
         });
+
     } catch (error) {
         if (error.code === "23505") {
             return res.status(409).json({
@@ -35,6 +33,8 @@ const register = async (req, res, next) => {
     }
 };
 
+
+// LOGIN
 const login = async (req, res, next) => {
     try {
         const { email, password } = req.body;
@@ -49,8 +49,6 @@ const login = async (req, res, next) => {
 
         const user = result.rows[0];
 
-        // Use the same public error for unknown emails
-        // and incorrect passwords.
         if (!user) {
             return res.status(401).json({
                 status: "error",
@@ -70,7 +68,7 @@ const login = async (req, res, next) => {
             });
         }
 
-        // Replace the old session ID after authentication.
+        // Create a fresh session after successful login.
         req.session.regenerate((error) => {
             if (error) {
                 return next(error);
@@ -95,10 +93,14 @@ const login = async (req, res, next) => {
                 });
             });
         });
+
     } catch (error) {
         next(error);
     }
 };
+
+
+// LOGOUT
 const logout = (req, res, next) => {
     req.session.destroy((error) => {
         if (error) {
@@ -119,5 +121,9 @@ const logout = (req, res, next) => {
     });
 };
 
-module.exports = { register, login, logout };
 
+module.exports = {
+    register,
+    login,
+    logout
+};

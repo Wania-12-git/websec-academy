@@ -1,4 +1,3 @@
-
 const { z } = require("zod");
 
 const loginSchema = z.object({
@@ -11,7 +10,8 @@ const loginSchema = z.object({
     password: z.string()
         .min(1, "Password is required")
         .refine(
-            (password) => Buffer.byteLength(password, "utf8") <= 72,
+            (password) =>
+                Buffer.byteLength(password, "utf8") <= 72,
             "Invalid login details"
         )
 }).strict();

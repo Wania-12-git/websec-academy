@@ -1,13 +1,23 @@
+require("dotenv").config();
 
+if (!process.env.DATABASE_URL || !process.env.SESSION_SECRET) {
+    throw new Error("Required environment variables are missing");
+}
 const express = require("express");
-
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const requestLogger = require("./middleware/requestLogger");
+const sessionMiddleware = require("./config/session");
+
+
+
 // Middleware
 app.use(express.json());
+app.use(requestLogger);
+app.use(sessionMiddleware);
 
-const requestLogger = require("./middleware/requestLogger");
+
 app.use(requestLogger);
 
 // Routes

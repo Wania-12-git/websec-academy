@@ -1,15 +1,22 @@
 
 const errorHandler = (err, req, res, next) => {
-
     console.error("Application error:", err);
 
-    const statusCode = err.statusCode || 500;
+    const statusCode =
+        Number.isInteger(err.statusCode) &&
+        err.statusCode >= 400 &&
+        err.statusCode <= 599
+            ? err.statusCode
+            : 500;
+
+    const message =
+        err.expose === true
+            ? err.message
+            : "Internal server error";
 
     res.status(statusCode).json({
         status: "error",
-        message: statusCode === 500
-            ? "Internal server error"
-            : err.message
+        message
     });
 };
 

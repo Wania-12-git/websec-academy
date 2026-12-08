@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 if (!process.env.DATABASE_URL || !process.env.SESSION_SECRET) {
@@ -5,6 +6,8 @@ if (!process.env.DATABASE_URL || !process.env.SESSION_SECRET) {
 }
 
 const express = require("express");
+const path = require("path");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -22,6 +25,7 @@ const {
 const healthRoutes = require("./routes/healthRoutes");
 const databaseRoutes = require("./routes/databaseRoutes");
 const authRoutes = require("./routes/authRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 
 // Error handling
@@ -35,6 +39,10 @@ app.use(requestLogger);
 app.use(sessionMiddleware);
 
 
+// Serve the frontend from the public folder.
+app.use(express.static(path.join(__dirname, "../public")));
+
+
 // CSRF protection
 app.use(csrfSynchronisedProtection);
 
@@ -43,6 +51,7 @@ app.use(csrfSynchronisedProtection);
 app.use("/api/health", healthRoutes);
 app.use("/api/database", databaseRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 
 // Handle unknown routes

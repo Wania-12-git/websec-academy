@@ -1,3 +1,4 @@
+
 const express = require("express");
 const { rateLimit } = require("express-rate-limit");
 
@@ -9,18 +10,16 @@ const {
 
 const validateRegistration = require("../middleware/validateRegistration");
 const validateLogin = require("../middleware/validateLogin");
-
-const {
-    generateToken
-} = require("../middleware/csrfProtection");
+const { generateToken } = require("../middleware/csrfProtection");
 
 const router = express.Router();
 
+// Allow more attempts during development and fewer in production.
+const isDevelopment = process.env.NODE_ENV !== "production";
 
-// Registration rate limit
 const registrationLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 5,
+    limit: isDevelopment ? 50 : 5,
     standardHeaders: "draft-8",
     legacyHeaders: false,
     message: {
@@ -29,11 +28,9 @@ const registrationLimiter = rateLimit({
     }
 });
 
-
-// Login rate limit
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 10,
+    limit: isDevelopment ? 50 : 10,
     standardHeaders: "draft-8",
     legacyHeaders: false,
     message: {
@@ -42,8 +39,6 @@ const loginLimiter = rateLimit({
     }
 });
 
-
-// Get a CSRF token
 router.get("/csrf-token", (req, res) => {
     res.status(200).json({
         status: "success",
@@ -51,8 +46,6 @@ router.get("/csrf-token", (req, res) => {
     });
 });
 
-
-// Register
 router.post(
     "/register",
     registrationLimiter,
@@ -60,8 +53,6 @@ router.post(
     register
 );
 
-
-// Login
 router.post(
     "/login",
     loginLimiter,
@@ -69,12 +60,8 @@ router.post(
     login
 );
 
-
-// Logout
 router.post("/logout", logout);
 
-
-// Get the current logged-in user
 router.get("/me", (req, res) => {
     if (!req.session.user) {
         return res.status(401).json({

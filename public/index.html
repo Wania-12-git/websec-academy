@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WebSec Academy: Learn web development and web application security.">
+    <title>WebSec Academy</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <a class="brand" href="/">WebSec<span>Academy</span></a>
+        <span class="nav-label">LEARN. BUILD. SECURE.</span>
+    </header>
+
+    <main class="container">
+
+        <section id="auth-section" class="auth-layout">
+            <div class="welcome-panel">
+                <p class="eyebrow">YOUR SECURITY JOURNEY STARTS HERE</p>
+                <h1>Learn to build.<br>Learn to protect.</h1>
+                <p>
+                    Explore web development, understand vulnerabilities,
+                    and develop the skills to build safer applications.
+                </p>
+
+                <div class="feature-list">
+                    <div> <span>01</span> Learn web development</div>
+                    <div> <span>02</span> Understand web security</div>
+                    <div> <span>03</span> Practice your skills</div>
+                </div>
+            </div>
+
+            <div class="auth-card">
+                <div class="tabs">
+                    <button id="show-login" class="tab active" type="button">
+                        Login
+                    </button>
+                    <button id="show-register" class="tab" type="button">
+                        Register
+                    </button>
+                </div>
+
+                <form id="login-form">
+                    <h2>Welcome back</h2>
+                    <p class="muted">Log in to continue learning.</p>
+
+                    <label for="login-email">Email address</label>
+                    <input
+                        id="login-email"
+                        type="email"
+                        maxlength="255"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="login-password">Password</label>
+                    <input
+                        id="login-password"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button class="primary-button" type="submit">
+                        Log in
+                    </button>
+                </form>
+
+                <form id="register-form" hidden>
+                    <h2>Create your account</h2>
+                    <p class="muted">Start your learning journey.</p>
+
+                    <label for="register-name">Full name</label>
+                    <input
+                        id="register-name"
+                        type="text"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <label for="register-email">Email address</label>
+                    <input
+                        id="register-email"
+                        type="email"
+                        maxlength="255"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="register-password">Password</label>
+                    <input
+                        id="register-password"
+                        type="password"
+                        minlength="12"
+                        autocomplete="new-password"
+                        required
+                    >
+                    <p class="hint">At least 12 characters.</p>
+
+                    <button class="primary-button" type="submit">
+                        Create account
+                    </button>
+                </form>
+
+                <p id="auth-message" class="message" role="status"></p>
+            </div>
+        </section>
+
+        <section id="dashboard-section" hidden>
+            <div class="dashboard-heading">
+                <div>
+                    <p class="eyebrow">YOUR LEARNING SPACE</p>
+                    <h1 id="welcome-heading">Welcome!</h1>
+                    <p id="role-label" class="muted"></p>
+                </div>
+
+                <button id="logout-button" class="secondary-button" type="button">
+                    Log out
+                </button>
+            </div>
+
+            <div id="dashboard-content" class="dashboard-grid">
+                <!-- JavaScript displays the appropriate role dashboard here. -->
+            </div>
+
+            <p id="dashboard-message" class="message" role="status"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>WebSec Academy · Learn. Build. Secure.</p>
+    </footer>
+</body>
+</html>

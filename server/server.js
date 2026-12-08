@@ -3,7 +3,9 @@ const express = require("express");
 
 const app = express();
 const PORT = 3000;
-
+const databaseRoutes = require("./routes/databaseRoutes");
+// Database routes
+app.use("/api/database", databaseRoutes);
 // Middleware
 const requestLogger = require("./middleware/requestLogger");
 const notFound = require("./middleware/notFound");
@@ -13,6 +15,8 @@ app.use(requestLogger);
 // Routes
 const healthRoutes = require("./routes/healthRoutes");
 app.use("/api/health", healthRoutes);
+
+
 
 // Handle nonexistent routes
 app.use(notFound);

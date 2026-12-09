@@ -17,11 +17,9 @@ const dashboardContent = document.getElementById("dashboard-content");
 
 const logoutButton = document.getElementById("logout-button");
 
-
 function showMessage(element, message) {
     element.textContent = message;
 }
-
 
 async function apiRequest(url, options = {}) {
     const response = await fetch(url, {
@@ -41,12 +39,10 @@ async function apiRequest(url, options = {}) {
     return data;
 }
 
-
 async function getCsrfToken() {
     const data = await apiRequest("/api/auth/csrf-token");
     return data.token;
 }
-
 
 async function protectedPost(url, body = undefined) {
     const token = await getCsrfToken();
@@ -61,34 +57,25 @@ async function protectedPost(url, body = undefined) {
     });
 }
 
-
 function showLoginForm() {
     loginForm.hidden = false;
     registerForm.hidden = true;
-
     loginTab.classList.add("active");
     registerTab.classList.remove("active");
-
     showMessage(authMessage, "");
 }
-
 
 function showRegisterForm() {
     loginForm.hidden = true;
     registerForm.hidden = false;
-
     loginTab.classList.remove("active");
     registerTab.classList.add("active");
-
     showMessage(authMessage, "");
 }
-
 
 loginTab.addEventListener("click", showLoginForm);
 registerTab.addEventListener("click", showRegisterForm);
 
-
-// Registration
 registerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -112,14 +99,11 @@ registerForm.addEventListener("submit", async (event) => {
             authMessage,
             data.message + ". You can now log in."
         );
-
     } catch (error) {
         showMessage(authMessage, error.message);
     }
 });
 
-
-// Login
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -135,17 +119,13 @@ loginForm.addEventListener("submit", async (event) => {
         });
 
         loginForm.reset();
-
         await loadCurrentUser();
-
     } catch (error) {
         showMessage(authMessage, error.message);
     }
 });
 
-
-// Build dashboard cards safely.
-function createCard(title, description) {
+function createCard(title, description, linkUrl = null, linkText = null) {
     const card = document.createElement("article");
     card.className = "dashboard-card";
 
@@ -157,11 +137,16 @@ function createCard(title, description) {
 
     card.append(heading, paragraph);
 
+    if (linkUrl && linkText) {
+        const link = document.createElement("a");
+        link.href = linkUrl;
+        link.textContent = linkText;
+        card.append(link);
+    }
+
     return card;
 }
 
-
-// Display the correct dashboard.
 async function displayDashboard(user) {
     authSection.hidden = true;
     dashboardSection.hidden = false;
@@ -177,31 +162,36 @@ async function displayDashboard(user) {
 
     if (user.role === "student") {
         endpoint = "/api/dashboard/student";
-
         cards = [
-            ["My Learning", "Browse lessons and continue learning."],
-            ["Practice", "Test your knowledge with quizzes."],
-            ["Security Lab", "Explore controlled security exercises."]
+            [
+                "My Learning",
+                "Browse lessons and external learning resources.",
+                "/library.html",
+                "Open Learning Library"
+            ],
+            [
+                "Practice",
+                "Test your knowledge with quizzes."
+            ],
+            [
+                "Security Lab",
+                "Explore controlled security exercises."
+            ]
         ];
-
     } else if (user.role === "instructor") {
         endpoint = "/api/dashboard/instructor";
-
         cards = [
             ["Manage Lessons", "Create and edit learning materials."],
             ["Publish Content", "Prepare lessons for students."],
             ["Instructor Area", "Access instructor features."]
         ];
-
     } else if (user.role === "admin") {
         endpoint = "/api/dashboard/admin";
-
         cards = [
             ["User Management", "Manage platform accounts and roles."],
             ["Platform Settings", "Access administrator controls."],
             ["Administration", "Manage the learning platform."]
         ];
-
     } else {
         showMessage(
             dashboardMessage,
@@ -213,26 +203,22 @@ async function displayDashboard(user) {
     try {
         const data = await apiRequest(endpoint);
 
-        cards.forEach(([title, description]) => {
+        cards.forEach(([title, description, linkUrl, linkText]) => {
             dashboardContent.append(
-                createCard(title, description)
+                createCard(title, description, linkUrl, linkText)
             );
         });
 
         showMessage(dashboardMessage, data.message);
-
     } catch (error) {
         showMessage(dashboardMessage, error.message);
     }
 }
 
-
-// Check the current login session.
 async function loadCurrentUser() {
     try {
         const data = await apiRequest("/api/auth/me");
         await displayDashboard(data.user);
-
     } catch (error) {
         authSection.hidden = false;
         dashboardSection.hidden = true;
@@ -240,8 +226,6 @@ async function loadCurrentUser() {
     }
 }
 
-
-// Logout.
 logoutButton.addEventListener("click", async () => {
     try {
         showMessage(dashboardMessage, "Logging out...");
@@ -252,17 +236,13 @@ logoutButton.addEventListener("click", async () => {
         authSection.hidden = false;
 
         showLoginForm();
-
         showMessage(
             authMessage,
             "You have logged out successfully."
         );
-
     } catch (error) {
         showMessage(dashboardMessage, error.message);
     }
 });
 
-
-// Start the application.
 loadCurrentUser();

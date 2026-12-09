@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore WebSec Academy learning resources.">
+    <title>Learning Library | WebSec Academy</title>
+    <link rel="stylesheet" href="/library.css">
+    <script src="/library.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">WebSec Academy</a>
+        <a class="back-link" href="/">Dashboard</a>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <p class="eyebrow">YOUR LEARNING HUB</p>
+            <h1>Learning Library</h1>
+            <p>
+                Explore web development, databases and cybersecurity
+                resources from trusted educational sources.
+            </p>
+        </section>
+
+        <section class="filters" aria-label="Resource filters">
+            <form id="search-form">
+                <label for="search-input">Search resources</label>
+                <input
+                    id="search-input"
+                    type="search"
+                    maxlength="100"
+                    placeholder="Try JavaScript, XSS, SQL..."
+                >
+
+                <label for="topic-filter">Topic</label>
+                <select id="topic-filter">
+                    <option value="">All topics</option>
+                </select>
+
+                <label for="type-filter">Resource type</label>
+                <select id="type-filter">
+                    <option value="">All types</option>
+                    <option value="article">Article</option>
+                    <option value="documentation">Documentation</option>
+                    <option value="tutorial">Tutorial</option>
+                    <option value="video">Video</option>
+                    <option value="course">Course</option>
+                    <option value="lab">Lab</option>
+                </select>
+
+                <button type="submit">Search</button>
+                <button type="button" id="clear-filters" class="secondary-button">
+                    Clear filters
+                </button>
+            </form>
+        </section>
+
+        <section class="library-section">
+            <div class="section-heading">
+                <h2>Available resources</h2>
+                <p id="result-count" aria-live="polite">Loading resources...</p>
+            </div>
+
+            <p id="library-message" role="status" aria-live="polite"></p>
+
+            <div id="resource-list" class="resource-grid"></div>
+        </section>
+
+        <footer>
+            <p>
+                External resources are provided by their respective publishers.
+                WebSec Academy does not own their content.
+            </p>
+        </footer>
+    </main>
+</body>
+</html>

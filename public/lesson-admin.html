@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson Manager | WebSec Academy</title>
+    <link rel="stylesheet" href="/lesson-admin.css">
+    <script src="/lesson-admin.js" defer></script>
+</head>
+<body>
+    <header>
+        <a href="/" class="brand">WebSec Academy</a>
+        <a href="/index.html">Dashboard</a>
+    </header>
+
+    <main>
+        <section class="intro">
+            <p class="eyebrow">INSTRUCTOR WORKSPACE</p>
+            <h1>Lesson Manager</h1>
+            <p>Create, edit, and publish lessons for students.</p>
+        </section>
+
+        <section class="editor">
+            <h2 id="form-heading">Create a lesson</h2>
+
+            <form id="lesson-form">
+                <label for="lesson-title">Lesson title</label>
+                <input id="lesson-title" maxlength="150" required>
+
+                <label for="lesson-description">Description</label>
+                <textarea id="lesson-description" maxlength="500" rows="3"></textarea>
+
+                <label for="lesson-content">Lesson content</label>
+                <textarea id="lesson-content" maxlength="20000"
+                    rows="12" required></textarea>
+
+                <div class="actions">
+                    <button type="submit" id="save-button">Create lesson</button>
+                    <button type="button" id="cancel-edit" class="secondary" hidden>
+                        Cancel editing
+                    </button>
+                </div>
+            </form>
+
+            <p id="editor-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="lessons">
+            <h2>Your lessons</h2>
+            <p id="list-message" role="status" aria-live="polite"></p>
+            <div id="lesson-list"></div>
+        </section>
+    </main>
+</body>
+</html>

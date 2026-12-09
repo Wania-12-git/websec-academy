@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lessons | WebSec Academy</title>
+    <link rel="stylesheet" href="/lessons.css">
+    <script src="/lessons.js" defer></script>
+</head>
+<body>
+    <header>
+        <a href="/" class="brand">WebSec Academy</a>
+        <a href="/library.html">Learning Library</a>
+    </header>
+
+    <main>
+        <section class="intro">
+            <p class="eyebrow">LEARN. PRACTICE. UNDERSTAND.</p>
+            <h1>Lessons</h1>
+            <p>Explore lessons published by WebSec Academy instructors.</p>
+        </section>
+
+        <p id="lesson-message" role="status" aria-live="polite">
+            Loading lessons...
+        </p>
+
+        <section id="lesson-list" class="lesson-grid"></section>
+
+        <article id="lesson-reader" hidden>
+            <button id="back-button" type="button">← All lessons</button>
+            <h2 id="reader-title"></h2>
+            <p id="reader-description"></p>
+            <div id="reader-content"></div>
+        </article>
+    </main>
+</body>
+</html>

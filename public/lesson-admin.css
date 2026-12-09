@@ -1,0 +1,170 @@
+
+:root {
+    color-scheme: dark;
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: #e8eef8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 7%;
+    background: #111c2e;
+    border-bottom: 1px solid #26364d;
+}
+
+header a {
+    color: #c8d5e8;
+    text-decoration: none;
+}
+
+header .brand {
+    color: #63e6be;
+    font-weight: bold;
+}
+
+main {
+    width: min(900px, 90%);
+    margin: auto;
+    padding-bottom: 50px;
+}
+
+.intro {
+    padding: 45px 0 25px;
+}
+
+.eyebrow {
+    color: #63e6be;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 10px;
+}
+
+.intro p:last-child {
+    color: #a9b8cc;
+}
+
+.editor,
+.lesson-card {
+    background: #111c2e;
+    border: 1px solid #26364d;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+label {
+    color: #c8d5e8;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #354760;
+    border-radius: 8px;
+    background: #0b1220;
+    color: #e8eef8;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #63e6be;
+    outline-offset: 3px;
+}
+
+button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #63e6be;
+    color: #06251d;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #8af2d1;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #354760;
+    color: #e8eef8;
+}
+
+.secondary:hover {
+    background: #465b76;
+}
+
+.actions,
+.lesson-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.lesson-card h3 {
+    margin-top: 0;
+}
+
+.lesson-card p {
+    color: #a9b8cc;
+    line-height: 1.6;
+}
+
+.status {
+    color: #63e6be;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+#editor-message,
+#list-message {
+    color: #a9b8cc;
+}
+
+.lessons {
+    padding-top: 25px;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .editor,
+    .lesson-card {
+        padding: 17px;
+    }
+}

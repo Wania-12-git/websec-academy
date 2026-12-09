@@ -13,18 +13,23 @@ const PORT = process.env.PORT || 3000;
 
 const requestLogger = require("./middleware/requestLogger");
 const sessionMiddleware = require("./config/session");
-const { csrfSynchronisedProtection } = require("./middleware/csrfProtection");
+
+const {
+    csrfSynchronisedProtection
+} = require("./middleware/csrfProtection");
 
 const healthRoutes = require("./routes/healthRoutes");
 const databaseRoutes = require("./routes/databaseRoutes");
 const authRoutes = require("./routes/authRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
-const learningResourceRoutes = require("./routes/learningResourceRoutes");
+const learningResourceRoutes =
+    require("./routes/learningResourceRoutes");
+const lessonRoutes = require("./routes/lessonRoutes");
 
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 
-app.use(express.json());
+app.use(express.json({ limit: "30kb" }));
 app.use(requestLogger);
 app.use(sessionMiddleware);
 
@@ -37,6 +42,7 @@ app.use("/api/database", databaseRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/learning", learningResourceRoutes);
+app.use("/api/lessons", lessonRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

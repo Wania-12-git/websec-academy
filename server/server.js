@@ -25,6 +25,7 @@ const dashboardRoutes = require("./routes/dashboardRoutes");
 const learningResourceRoutes =
     require("./routes/learningResourceRoutes");
 const lessonRoutes = require("./routes/lessonRoutes");
+const courseRoutes = require("./routes/courseRoutes");
 
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
@@ -43,6 +44,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/learning", learningResourceRoutes);
 app.use("/api/lessons", lessonRoutes);
+app.use("/api/courses", courseRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | WebSec Academy</title>
+    <link rel="stylesheet" href="courses.css">
+    <script src="courses.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">WebSec Academy</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="courses.html" aria-current="page">Courses</a>
+            <a href="library.html">Resources</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+            <h1>Explore the academy.</h1>
+            <p>
+                Learn programming, web development, backend engineering,
+                databases, and web application security.
+            </p>
+        </section>
+
+        <section class="catalogue">
+            <div class="section-heading">
+                <div>
+                    <h2>Available courses</h2>
+                    <p id="course-count">Loading courses...</p>
+                </div>
+                <input
+                    id="course-search"
+                    type="search"
+                    placeholder="Search courses..."
+                    aria-label="Search courses"
+                >
+            </div>
+
+            <p id="course-message" role="status"></p>
+            <div id="course-grid" class="course-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>WebSec Academy · Learn. Build. Secure.</p>
+    </footer>
+</body>
+</html>

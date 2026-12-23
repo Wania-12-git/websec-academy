@@ -6,11 +6,25 @@ const requireAuth = require('../middleware/requireAuth');
 const requireSoleAdmin = require('../middleware/requireSoleAdmin');
 
 const admin = require('../controllers/adminController');
+const contact = require('../controllers/contactController');
 
 const adminOnly = [
   requireAuth,
   requireSoleAdmin
 ];
+
+// Contact inbox
+router.get(
+  '/contact-messages',
+  ...adminOnly,
+  asyncHandler(contact.getMessages)
+);
+
+router.patch(
+  '/contact-messages/:messageId/status',
+  ...adminOnly,
+  asyncHandler(contact.updateStatus)
+);
 
 // Global courses
 router.get(

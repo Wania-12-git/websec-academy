@@ -1,0 +1,204 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Teacher Workspace | WebSec Academy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/teacher.css">
+  <script src="/teacher.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="/index.html">WebSec<span>Academy</span></a>
+    <nav class="nav-links">
+      <a href="/teacher.html">Teacher workspace</a>
+      <a href="/courses.html">Courses</a>
+      <a href="/index.html">Home</a>
+      <a class="button secondary" href="/contact.html">Contact</a>
+    </nav>
+    <span class="nav-label">TEACHER WORKSPACE</span>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <p class="eyebrow">TEACHER WORKSPACE</p>
+      <h1 id="teacher-heading">Teacher dashboard</h1>
+      <p class="lead">Create courses and lessons, manage assigned students, and grade their work.</p>
+    </section>
+
+    <p id="teacher-message" class="message" role="status" aria-live="polite"></p>
+
+    <section class="panel">
+      <h2>Create a course</h2>
+      <form id="course-form" class="teacher-form">
+        <label>
+          Course title
+          <input name="title" required maxlength="160">
+        </label>
+
+        <label>
+          Course URL slug
+          <input name="slug" required maxlength="160"
+            pattern="[a-z0-9]+(-[a-z0-9]+)*"
+            placeholder="secure-api-development">
+        </label>
+
+        <label>
+          Description
+          <textarea name="description" required maxlength="2000" rows="3"></textarea>
+        </label>
+
+        <label>
+          Difficulty
+          <select name="difficulty">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </label>
+
+        <button class="button primary" type="submit">Create course</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Your courses</h2>
+      <div id="teacher-courses">
+        <p class="muted">Loading courses…</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Create a lesson</h2>
+      <form id="lesson-form" class="teacher-form">
+        <label>
+          Course
+          <select id="lesson-course" name="courseId" required>
+            <option value="">Loading courses…</option>
+          </select>
+        </label>
+
+        <label>
+          Lesson title
+          <input name="title" required maxlength="160">
+        </label>
+
+        <label>
+          Lesson URL slug
+          <input name="slug" required maxlength="160"
+            pattern="[a-z0-9]+(-[a-z0-9]+)*">
+        </label>
+
+        <label>
+          Description
+          <textarea name="description" required maxlength="1000" rows="3"></textarea>
+        </label>
+
+        <label>
+          Lesson content (Markdown supported)
+          <textarea name="content" required maxlength="30000"
+            rows="12" placeholder="# Lesson title"></textarea>
+        </label>
+
+        <button class="button primary" type="submit">Create lesson</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Add a question</h2>
+      <form id="question-form" class="teacher-form">
+        <label>
+          Lesson
+          <select id="question-lesson" name="lessonId" required>
+            <option value="">Create a lesson first</option>
+          </select>
+        </label>
+
+        <label>
+          Question type
+          <select name="questionType">
+            <option value="short_answer">Written answer</option>
+            <option value="code_response">Code response</option>
+            <option value="multiple_choice">Multiple choice</option>
+            <option value="true_false">True or false</option>
+          </select>
+        </label>
+
+        <label>
+          Multiple-choice options (one per line)
+          <textarea name="optionsText" rows="4" maxlength="2500"
+            placeholder="Option A&#10;Option B&#10;Option C"></textarea>
+        </label>
+
+        <label>
+          Correct answer (required for multiple choice and true/false)
+          <input name="correctAnswer" maxlength="300"
+            placeholder="Enter the exact correct option, True, or False">
+        </label>
+
+        <label>
+          Explanation shown after automatic quiz marking
+          <textarea name="explanation" rows="3" maxlength="5000"></textarea>
+        </label>
+
+        <label>
+          Question
+          <textarea name="questionText" rows="3" maxlength="2000" required></textarea>
+        </label>
+
+        <label>
+          Expected answer (teacher only)
+          <textarea name="expectedAnswer" rows="5" maxlength="5000"></textarea>
+        </label>
+
+        <label>
+          Maximum marks
+          <input name="maxMarks" type="number" min="1" max="100" value="5" required>
+        </label>
+
+        <button class="button primary" type="submit">Add question</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Assigned students</h2>
+      <p class="muted">
+        Students are assigned to one teacher by the administrator.
+        They can access your courses once assigned.
+      </p>
+      <div id="teacher-students">
+        <p class="muted">Loading students…</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Student submissions</h2>
+      <label>
+        Filter by course
+        <select id="submission-course">
+          <option value="">All my courses</option>
+        </select>
+      </label>
+      <div id="submissions-list">
+        <p class="muted">Loading submissions…</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Teaching analytics</h2>
+      <div id="teacher-analytics" class="stats-grid">
+        <p class="muted">Loading analytics…</p>
+      </div>
+    </section>
+
+    <div class="teacher-actions">
+      <a class="button secondary" href="/courses.html">View courses</a>
+      <button id="teacher-logout" class="button secondary" type="button">Log out</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">WebSec Academy · Teacher workspace</footer>
+</body>
+</html>

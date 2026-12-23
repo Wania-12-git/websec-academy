@@ -1,0 +1,36 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Course | WebSec Academy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/course.css">
+  <script src="/course.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="/index.html">WebSec<span>Academy</span></a>
+    <nav class="nav-links">
+      <a href="/courses.html">Course catalogue</a>
+      <a href="/index.html">Dashboard</a>
+      <a class="button secondary" href="/contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p><a href="/courses.html">← All courses</a></p>
+    <section class="page-header">
+      <p id="difficulty" class="badge">Loading</p>
+      <h1 id="course-title">Loading course…</h1>
+      <p id="course-description" class="lead"></p>
+      <p id="course-stats" class="muted"></p>
+    </section>
+    <p id="message" class="message" role="status"></p>
+    <section id="lessons" class="section-block"></section>
+  </main>
+
+  <footer class="site-footer">WebSec Academy</footer>
+</body>
+</html>

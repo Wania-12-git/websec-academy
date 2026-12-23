@@ -1,0 +1,85 @@
+/* Markdown lesson formatting */
+
+.content-body {
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.content-body h1,
+.content-body h2,
+.content-body h3,
+.content-body h4 {
+  margin-top: 1.7em;
+  margin-bottom: .6em;
+  color: var(--text);
+}
+
+.content-body p {
+  margin: 1em 0;
+}
+
+.content-body ul,
+.content-body ol {
+  padding-left: 28px;
+}
+
+.content-body li {
+  margin: 8px 0;
+}
+
+.content-body blockquote {
+  margin: 20px 0;
+  padding: 12px 20px;
+  border-left: 3px solid var(--accent);
+  background: var(--panel2);
+  border-radius: 0 10px 10px 0;
+}
+
+.content-body pre {
+  overflow-x: auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #08101d;
+  white-space: pre;
+}
+
+.content-body code {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: #08101d;
+  font-family: Consolas, monospace;
+}
+
+.content-body pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.pending-feedback {
+  padding: 12px;
+  border-left: 3px solid #d6ae58;
+  background: var(--panel2);
+  border-radius: 7px;
+}
+
+.answer-status {
+  font-weight: 750;
+}
+
+.answer-status.correct {
+  color: var(--accent);
+}
+
+.answer-status.partial {
+  color: #e6c477;
+}
+
+.answer-status.incorrect {
+  color: #ff9292;
+}
+
+.answer-feedback-text {
+  line-height: 1.7;
+  white-space: pre-wrap;
+}

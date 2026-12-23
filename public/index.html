@@ -1,0 +1,285 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <a class="button secondary" href="/contact.html">Contact</a>
+  <title>WebSec Academy</title>
+
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+
+  <style>
+    .role-selection {
+      margin: 18px 0;
+    }
+
+    .role-selection > p {
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .role-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .role-choice {
+      padding: 14px;
+      border: 2px solid #34445f;
+      border-radius: 10px;
+      background: #111c30;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .role-choice:hover {
+      border-color: #65a7ff;
+    }
+
+    .role-choice.selected {
+      border-color: #65a7ff;
+      background: #19365d;
+      box-shadow: 0 0 0 2px rgba(101, 167, 255, 0.2);
+    }
+
+    .role-description {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: normal;
+      opacity: 0.8;
+    }
+
+    .role-selection button:focus-visible {
+      outline: 3px solid #65a7ff;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="brand" href="/index.html">
+      WebSec<span>Academy</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="/courses.html">Courses</a>
+      <a class="button secondary" href="/contact.html">Contact</a>
+    </nav>
+
+    <span class="nav-label">LEARN. BUILD. SECURE.</span>
+  </header>
+
+  <main class="container">
+    <section class="hero hero-home">
+      <p class="eyebrow">YOUR SECURITY LEARNING WORKSPACE</p>
+
+      <h1>
+        Learn to build.<br>
+        <span class="accent">Learn to secure.</span>
+      </h1>
+
+      <p class="lead">
+        A hands-on path through web development, backend engineering,
+        databases, and application security.
+      </p>
+    </section>
+
+    <section id="auth-section" class="auth-layout">
+      <div class="welcome-panel">
+        <p class="eyebrow">START HERE</p>
+
+        <h2>Build skills that hold up.</h2>
+
+        <p>
+          Work through lessons, practise concepts, and understand
+          how secure web applications are designed.
+        </p>
+
+        <ul class="feature-list">
+          <li>Structured courses and lessons</li>
+          <li>Knowledge checks and quizzes</li>
+          <li>Progress and learning resources</li>
+        </ul>
+      </div>
+
+      <div class="auth-card">
+        <div class="tabs">
+          <button type="button" id="show-login" class="tab active">
+            Log in
+          </button>
+
+          <button type="button" id="show-register" class="tab">
+            Create account
+          </button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <h2>Welcome back</h2>
+
+          <label>
+            Email
+            <input
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="255">
+          </label>
+
+          <label>
+            Password
+            <input
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required>
+          </label>
+
+          <button class="button primary" type="submit">Log in</button>
+        </form>
+
+        <form id="register-form" class="auth-form" hidden>
+          <h2>Create your account</h2>
+
+          <label>
+            Name
+            <input
+              name="name"
+              autocomplete="name"
+              required
+              maxlength="100">
+          </label>
+
+          <label>
+            Email
+            <input
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="255">
+          </label>
+
+          <label>
+            Password
+            <input
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              required
+              minlength="12">
+            <small>Use at least 12 characters.</small>
+          </label>
+
+          <div class="role-selection">
+            <p>Choose your account type:</p>
+
+            <input
+              type="hidden"
+              name="role"
+              id="selected-role"
+              value="student">
+
+            <div class="role-buttons">
+              <button
+                type="button"
+                class="role-choice selected"
+                data-role="student"
+                aria-pressed="true">
+                Student
+                <span class="role-description">
+                  Learn and submit answers
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="role-choice"
+                data-role="teacher"
+                aria-pressed="false">
+                Teacher
+                <span class="role-description">
+                  Create lessons and grade students
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <button class="button primary" type="submit">
+            Create account
+          </button>
+        </form>
+
+        <p
+          id="auth-message"
+          class="message"
+          role="status"
+          aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="dashboard-section" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h2 id="welcome-heading">Dashboard</h2>
+          <p id="role-label" class="muted"></p>
+        </div>
+
+        <button
+          id="logout-button"
+          class="button secondary"
+          type="button">
+          Log out
+        </button>
+      </div>
+
+      <p
+        id="dashboard-message"
+        class="message"
+        role="status"
+        aria-live="polite"></p>
+
+      <div id="student-class-section" hidden>
+        <div id="student-class-content" class="card-grid"></div>
+      </div>
+
+      <p id="assigned-teacher" class="muted"></p>
+
+      <div id="dashboard-content" class="card-grid"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EXPLORE</p>
+          <h2>Choose your next step</h2>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <a class="feature-card" href="/courses.html">
+          <span class="card-icon">01</span>
+          <h3>Course catalogue</h3>
+          <p>
+            Follow structured learning paths from foundations to security.
+          </p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    WebSec Academy · Learn. Build. Secure.
+  </footer>
+</body>
+</html>

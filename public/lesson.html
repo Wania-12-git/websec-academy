@@ -1,0 +1,78 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Lesson | WebSec Academy</title>
+
+  <link rel="stylesheet" href="/lesson.css">
+
+  <script src="/markdown-renderer.js" defer></script>
+  <script src="/lesson.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a class="brand" href="/index.html">
+    WebSec<span>Academy</span>
+  </a>
+
+  <nav class="nav-links">
+    <a href="/courses.html">Courses</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <p>
+    <a id="back-link" href="/courses.html">
+      ← Back to course
+    </a>
+  </p>
+
+  <section class="page-header">
+    <p id="lesson-meta" class="eyebrow">LESSON</p>
+
+    <h1 id="lesson-title">Loading lesson…</h1>
+
+    <p id="lesson-description" class="lead"></p>
+  </section>
+
+  <p id="message" class="message" role="status"></p>
+
+  <article
+    id="lesson-content"
+    class="panel content-body">
+  </article>
+
+  <section id="quiz-panel" class="panel" hidden>
+
+    <h2>Written knowledge check</h2>
+
+    <p class="muted">
+      Answer the question in your own words.
+      Your answer is saved even if it is incorrect.
+    </p>
+
+    <div id="quiz-questions"></div>
+
+    <p
+      id="quiz-result"
+      class="message"
+      role="status"
+      aria-live="polite">
+    </p>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  WebSec Academy
+</footer>
+
+</body>
+</html>

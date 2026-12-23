@@ -1,0 +1,57 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | WebSec Academy</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="/index.html">WebSec<span>Academy</span></a>
+    <nav class="nav-links">
+      <a href="/courses.html">Courses</a>
+      <a href="/index.html">Home</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <p class="eyebrow">GET IN TOUCH</p>
+      <h1>Contact WebSec Academy</h1>
+      <p class="lead">Have a question or need help? Send us a message.</p>
+    </section>
+
+    <section class="auth-card">
+      <form id="contact-form" class="auth-form">
+        <label>
+          Your name
+          <input name="name" required maxlength="100">
+        </label>
+
+        <label>
+          Your email
+          <input name="email" type="email" required maxlength="255">
+        </label>
+
+        <label>
+          Subject
+          <input name="subject" required maxlength="160">
+        </label>
+
+        <label>
+          Message
+          <textarea name="message" rows="7" required maxlength="5000"></textarea>
+        </label>
+
+        <button class="button primary" type="submit">Send message</button>
+      </form>
+
+      <p id="contact-message" class="message" role="status"></p>
+    </section>
+  </main>
+
+  <script src="/contact.js" defer></script>
+</body>
+</html>

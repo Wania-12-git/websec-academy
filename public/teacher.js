@@ -134,7 +134,7 @@
       const metadata = document.createElement('p');
       metadata.className = 'muted';
       metadata.textContent =
-        `${course.difficulty} · ${course.lesson_count} lessons · ${course.student_count} assigned students`;
+        `${course.difficulty} · ${course.lesson_count} lessons`;
 
       const link = document.createElement('a');
       link.href = `/course.html?slug=${encodeURIComponent(course.slug)}`;
@@ -160,19 +160,10 @@
     const host = $('teacher-students');
     host.replaceChildren();
 
-    if (!courses.length) {
-      const empty = document.createElement('p');
-      empty.className = 'muted';
-      empty.textContent = 'Create a course to view your assigned students.';
-      host.append(empty);
-      return;
-    }
+    const data = await api('/api/teacher/students');
+    const students = data.students || [];
 
-    const data = await api(
-      `/api/teacher/classes/${courses[0].id}/students`
-    );
-
-    if (!data.students.length) {
+    if (!students.length) {
       const empty = document.createElement('p');
       empty.className = 'muted';
       empty.textContent = 'No students are currently assigned to you.';
@@ -180,7 +171,7 @@
       return;
     }
 
-    data.students.forEach(student => {
+    students.forEach(student => {
       const row = document.createElement('article');
       row.className = 'lesson-row';
 
@@ -190,29 +181,32 @@
       const unassign = document.createElement('button');
       unassign.type = 'button';
       unassign.className = 'button danger';
-      unassign.textContent = 'Unassign';
+      unassign.textContent = 'Unassign from teacher';
 
       unassign.addEventListener('click', async () => {
         if (!confirm(`Unassign ${student.name} from your teacher account?`)) {
           return;
         }
 
+        unassign.disabled = true;
+
         try {
           await api(
-            `/api/teacher/classes/${courses[0].id}/students/${student.id}`,
+            `/api/teacher/students/${student.id}`,
             { method: 'DELETE' }
           );
 
-          showMessage('Student unassigned.');
+          showMessage('Student unassigned from your teacher account.');
 
           await Promise.all([
             loadStudents(),
-            loadCourses(),
             loadSubmissions(),
             loadAnalytics()
           ]);
         } catch (error) {
           showMessage(error.message, true);
+        } finally {
+          unassign.disabled = false;
         }
       });
 
@@ -232,7 +226,9 @@
     const host = $('submissions-list');
     host.replaceChildren();
 
-    if (!data.submissions.length) {
+    const submissions = data.submissions || [];
+
+    if (!submissions.length) {
       const empty = document.createElement('p');
       empty.className = 'muted';
       empty.textContent = 'No submissions from your assigned students yet.';
@@ -240,7 +236,7 @@
       return;
     }
 
-    data.submissions.forEach(item => {
+    submissions.forEach(item => {
       const card = document.createElement('article');
       card.className = 'submission-card';
 
@@ -255,7 +251,7 @@
 
       const answer = document.createElement('p');
       answer.className = 'student-answer';
-      answer.textContent = item.submitted_answer;
+      answer.textContent = `Student's answer: ${item.submitted_answer}`;
 
       const expected = document.createElement('p');
       expected.className = 'expected-answer';
@@ -302,6 +298,7 @@
         const score = Number(marks.value);
 
         if (
+          marks.value.trim() === '' ||
           !Number.isFinite(score) ||
           score < 0 ||
           score > Number(item.max_marks)
@@ -327,8 +324,12 @@
             }
           );
 
-          showMessage('Grade saved.');
-          await loadSubmissions();
+          showMessage('Grade and feedback saved.');
+
+          await Promise.all([
+            loadSubmissions(),
+            loadAnalytics()
+          ]);
         } catch (error) {
           showMessage(error.message, true);
         } finally {
@@ -358,10 +359,10 @@
     host.replaceChildren();
 
     const stats = [
-      ['Courses', data.classes.length],
-      ['Assigned students', data.studentCount],
-      ['Pending submissions', data.submissions.pending_submissions],
-      ['Graded submissions', data.submissions.graded_submissions]
+      ['Courses', (data.classes || []).length],
+      ['Assigned students', data.studentCount ?? 0],
+      ['Pending submissions', data.submissions?.pending_submissions ?? 0],
+      ['Graded submissions', data.submissions?.graded_submissions ?? 0]
     ];
 
     stats.forEach(([label, value]) => {

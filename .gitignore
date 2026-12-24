@@ -6,3 +6,11 @@ node_modules/
 coverage/
 .DS_Store
 "@ | Set-Content .gitignore
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+e2e/accounts.json

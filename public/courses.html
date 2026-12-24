@@ -1,5 +1,85 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Courses | WebSec Academy</title><link rel="stylesheet" href="/courses.css"><script src="/courses.js" defer></script></head><body>
-<header class="navbar"><a class="brand" href="/index.html">WebSec<span>Academy</span></a><nav class="nav-links"><a href="/index.html">Home</a><a href="/courses.html">Courses</a></nav><span class="nav-label">LEARN. BUILD. SECURE.</span></header>
-<main class="container"><section class="page-header"><p class="eyebrow">YOUR LEARNING JOURNEY</p><h1>Course catalogue</h1><p class="lead">Choose a learning path and build your skills one concept at a time.</p></section>
-<div class="toolbar"><input id="course-search" class="search-input" type="search" placeholder="Search courses…" aria-label="Search courses"><select id="difficulty-filter" aria-label="Filter by difficulty"><option value="">All difficulty levels</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
-<p id="course-count" class="muted" role="status">Loading courses…</p><p id="course-message" class="message" role="status"></p><div id="course-grid" class="courses-grid"></div></main><footer class="site-footer">WebSec Academy · Learn. Build. Secure.</footer></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06152b">
+  <meta name="description" content="Explore cybersecurity courses at WebSec Academy.">
+
+  <title>Courses | WebSec Academy</title>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/courses.css">
+
+  <script src="/courses.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a class="brand" href="/index.html">
+    <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 4 56 13v17c0 16-10 25-24 31C18 55 8 46 8 30V13Z"
+            fill="#1267d5" stroke="#65b5ff" stroke-width="2.5"/>
+      <rect x="20" y="29" width="24" height="18" rx="3" fill="#fff"/>
+      <path d="M25 29v-6a7 7 0 0 1 14 0v6"
+            fill="none" stroke="#fff" stroke-width="4"/>
+      <circle cx="32" cy="37" r="2.5" fill="#1267d5"/>
+    </svg>
+
+    <span>WebSec<span class="brand-accent">Academy</span></span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/index.html">Home</a>
+    <a class="button primary nav-active" href="/courses.html"
+       aria-current="page">Courses</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page-header">
+    <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+    <h1>Course catalogue</h1>
+    <p class="lead">
+      Choose a learning path and build your skills one concept at a time.
+    </p>
+  </section>
+
+  <div class="toolbar">
+    <input
+      id="course-search"
+      class="search-input"
+      type="search"
+      placeholder="Search courses..."
+      aria-label="Search courses"
+    >
+
+    <select id="difficulty-filter" aria-label="Filter by difficulty">
+      <option value="">All difficulty levels</option>
+      <option value="beginner">Beginner</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+    </select>
+  </div>
+
+  <p id="course-count" class="muted" role="status">
+    Loading courses...
+  </p>
+
+  <p id="course-message" class="message" role="status"></p>
+
+  <div id="course-grid" class="courses-grid"></div>
+
+</main>
+
+<footer class="site-footer">
+  WebSec Academy
+</footer>
+
+</body>
+</html>

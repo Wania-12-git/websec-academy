@@ -12,7 +12,6 @@ const app = express();
 
 app.disable('x-powered-by');
 
-// Render runs behind a reverse proxy.
 if (process.env.NODE_ENV === 'production') {
   app.set('trust proxy', 1);
 }
@@ -40,9 +39,11 @@ app.use('/api/courses', require('./routes/courseRoutes'));
 app.use('/api/questions', require('./routes/answerRoutes'));
 app.use('/api/progress', require('./routes/progressRoutes'));
 app.use('/api/student', require('./routes/studentRoutes'));
-app.use('/api/admin', require('./routes/adminRoutes'));
 
-// Public contact submission endpoint
+// Teacher routes — REQUIRED
+app.use('/api/teacher', require('./routes/teacherRoutes'));
+
+app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/contact', require('./routes/contactRoutes'));
 
 // Static frontend

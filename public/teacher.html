@@ -25,7 +25,10 @@
     <section class="page-header">
       <p class="eyebrow">TEACHER WORKSPACE</p>
       <h1 id="teacher-heading">Teacher dashboard</h1>
-      <p class="lead">Create courses and lessons, manage assigned students, and grade their work.</p>
+      <p class="lead">
+        Create courses and lessons, manage your assigned students,
+        and grade their work.
+      </p>
     </section>
 
     <p id="teacher-message" class="message" role="status" aria-live="polite"></p>
@@ -40,9 +43,13 @@
 
         <label>
           Course URL slug
-          <input name="slug" required maxlength="160"
+          <input
+            name="slug"
+            required
+            maxlength="160"
             pattern="[a-z0-9]+(-[a-z0-9]+)*"
-            placeholder="secure-api-development">
+            placeholder="secure-api-development"
+          >
         </label>
 
         <label>
@@ -87,8 +94,12 @@
 
         <label>
           Lesson URL slug
-          <input name="slug" required maxlength="160"
-            pattern="[a-z0-9]+(-[a-z0-9]+)*">
+          <input
+            name="slug"
+            required
+            maxlength="160"
+            pattern="[a-z0-9]+(-[a-z0-9]+)*"
+          >
         </label>
 
         <label>
@@ -98,8 +109,13 @@
 
         <label>
           Lesson content (Markdown supported)
-          <textarea name="content" required maxlength="30000"
-            rows="12" placeholder="# Lesson title"></textarea>
+          <textarea
+            name="content"
+            required
+            maxlength="30000"
+            rows="12"
+            placeholder="# Lesson title"
+          ></textarea>
         </label>
 
         <button class="button primary" type="submit">Create lesson</button>
@@ -128,14 +144,21 @@
 
         <label>
           Multiple-choice options (one per line)
-          <textarea name="optionsText" rows="4" maxlength="2500"
-            placeholder="Option A&#10;Option B&#10;Option C"></textarea>
+          <textarea
+            name="optionsText"
+            rows="4"
+            maxlength="2500"
+            placeholder="Option A&#10;Option B&#10;Option C"
+          ></textarea>
         </label>
 
         <label>
           Correct answer (required for multiple choice and true/false)
-          <input name="correctAnswer" maxlength="300"
-            placeholder="Enter the exact correct option, True, or False">
+          <input
+            name="correctAnswer"
+            maxlength="300"
+            placeholder="Enter the exact correct option, True, or False"
+          >
         </label>
 
         <label>
@@ -165,8 +188,9 @@
     <section class="panel">
       <h2>Assigned students</h2>
       <p class="muted">
-        Students are assigned to one teacher by the administrator.
-        They can access your courses once assigned.
+        The administrator assigns students directly to a teacher.
+        Assignments apply to all courses owned by that teacher.
+        No class codes are used.
       </p>
       <div id="teacher-students">
         <p class="muted">Loading students…</p>
@@ -195,7 +219,9 @@
 
     <div class="teacher-actions">
       <a class="button secondary" href="/courses.html">View courses</a>
-      <button id="teacher-logout" class="button secondary" type="button">Log out</button>
+      <button id="teacher-logout" class="button secondary" type="button">
+        Log out
+      </button>
     </div>
   </main>
 

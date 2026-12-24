@@ -1,3 +1,4 @@
+
 (async function () {
   const params = new URLSearchParams(location.search);
 
@@ -29,6 +30,7 @@
       credentials: 'same-origin',
       cache: 'no-store'
     });
+
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok || typeof data.csrfToken !== 'string') {
@@ -57,8 +59,10 @@
       const response = await fetch(url, {
         credentials: 'same-origin',
         ...options,
+        method,
         headers
       });
+
       const data = await response.json().catch(() => ({}));
       return { response, data };
     }
@@ -84,9 +88,7 @@
   function element(tag, className, text) {
     const node = document.createElement(tag);
 
-    if (className) {
-      node.className = className;
-    }
+    if (className) node.className = className;
 
     if (text !== undefined && text !== null) {
       node.textContent = text;
@@ -108,7 +110,10 @@
   function renderSavedStatus(question, feedback) {
     feedback.replaceChildren();
 
-    if (!question.submitted_answer) {
+    if (
+      question.submitted_answer === null ||
+      question.submitted_answer === undefined
+    ) {
       return;
     }
 
@@ -122,14 +127,13 @@
           'Your answer has been saved. Awaiting teacher review.'
         )
       );
-
       return;
     }
 
     const score = element(
       'h4',
       'answer-score',
-      `Teacher's mark: ${formatMarks(question.marks_awarded)}/${formatMarks(question.max_marks)}`
+      `Your mark: ${formatMarks(question.marks_awarded)}/${formatMarks(question.max_marks)}`
     );
 
     const statusText = {
@@ -147,10 +151,77 @@
     const feedbackText = element(
       'p',
       'answer-feedback-text',
-      question.feedback || 'Your teacher has not added feedback.'
+      question.feedback || 'No additional feedback was provided.'
     );
 
     feedback.append(score, statusElement, feedbackText);
+  }
+
+  function renderAnswerInput(question, index) {
+    const type = question.question_type;
+
+    if (type === 'multiple_choice' || type === 'true_false') {
+      const group = element('div', 'answer-options');
+      const choices = type === 'true_false'
+        ? ['True', 'False']
+        : (Array.isArray(question.options) ? question.options : []);
+
+      choices.forEach((choice, choiceIndex) => {
+        const label = element('label', 'answer-option');
+        const radio = document.createElement('input');
+
+        radio.type = 'radio';
+        radio.name = `question-${question.id}`;
+        radio.value = String(choice);
+        radio.required = true;
+        radio.checked =
+          question.submitted_answer !== null &&
+          question.submitted_answer !== undefined &&
+          String(question.submitted_answer) === String(choice);
+
+        const text = element('span', '', String(choice));
+
+        label.append(radio, text);
+        group.append(label);
+      });
+
+      return {
+        host: group,
+        getValue: () => {
+          const selected = document.querySelector(
+            `input[name="question-${question.id}"]:checked`
+          );
+
+          return selected ? selected.value : '';
+        }
+      };
+    }
+
+    const label = element(
+      'label',
+      'answer-label',
+      type === 'code_response'
+        ? 'Your code response'
+        : 'Your written answer'
+    );
+
+    const textarea = document.createElement('textarea');
+
+    textarea.className = 'written-answer';
+    textarea.rows = type === 'code_response' ? 12 : 7;
+    textarea.maxLength = 5000;
+    textarea.required = true;
+    textarea.placeholder = type === 'code_response'
+      ? 'Write your code here…'
+      : 'Explain your answer here…';
+    textarea.value = question.submitted_answer || '';
+
+    label.appendChild(textarea);
+
+    return {
+      host: label,
+      getValue: () => textarea.value
+    };
   }
 
   function renderQuestion(question, index) {
@@ -174,27 +245,13 @@
       `Maximum marks: ${formatMarks(question.max_marks)}`
     );
 
-    const label = element(
-      'label',
-      'answer-label',
-      'Your written answer'
-    );
-
-    const textarea = document.createElement('textarea');
-
-    textarea.className = 'written-answer';
-    textarea.rows = 7;
-    textarea.maxLength = 5000;
-    textarea.required = true;
-    textarea.placeholder = 'Explain your answer here…';
-    textarea.value = question.submitted_answer || '';
-
-    label.appendChild(textarea);
+    const answerInput = renderAnswerInput(question, index);
 
     const submit = element(
       'button',
       'button primary answer-submit',
-      question.submitted_answer
+      question.submitted_answer !== null &&
+      question.submitted_answer !== undefined
         ? 'Submit a new answer'
         : 'Submit answer'
     );
@@ -206,10 +263,10 @@
     renderSavedStatus(question, feedback);
 
     submit.addEventListener('click', async () => {
-      const answer = textarea.value.trim();
+      const answer = String(answerInput.getValue()).trim();
 
       if (!answer) {
-        feedback.textContent = 'Please write an answer first.';
+        feedback.textContent = 'Please provide an answer first.';
         return;
       }
 
@@ -230,14 +287,19 @@
           }
         );
 
-        question.submitted_answer = data.submission.submitted_answer;
-        question.answer_status = 'pending';
-        question.marks_awarded = null;
-        question.feedback = '';
+        const submission = data.submission;
+
+        question.submitted_answer = submission.submitted_answer;
+        question.answer_status = submission.answer_status;
+        question.marks_awarded = submission.marks_awarded;
+        question.feedback = submission.feedback;
+        question.graded_at = submission.graded_at;
+        question.submitted_at = submission.submitted_at;
 
         renderSavedStatus(question, feedback);
 
         submit.textContent = 'Submit a new answer';
+        message.textContent = data.message || 'Your answer was saved.';
 
       } catch (error) {
         feedback.textContent = error.message;
@@ -252,7 +314,7 @@
       heading,
       questionText,
       marks,
-      label,
+      answerInput.host,
       submit,
       feedback
     );
@@ -291,17 +353,17 @@
 
     questionsHost.replaceChildren();
 
-    questionData.questions.forEach((question, index) => {
+    (questionData.questions || []).forEach((question, index) => {
       questionsHost.appendChild(
         renderQuestion(question, index)
       );
     });
 
-    if (questionData.questions.length > 0) {
+    if (questionData.questions?.length > 0) {
       panel.hidden = false;
     } else {
-      message.textContent =
-        'There are no questions for this lesson yet.';
+      panel.hidden = true;
+      message.textContent = 'There are no questions for this lesson yet.';
     }
 
   } catch (error) {

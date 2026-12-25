@@ -46,7 +46,7 @@ exports.submitAnswer = async (req, res) => {
       (user_id, question_id, submitted_answer, is_correct, marks_awarded, feedback,
        graded_by, graded_at, answer_status, submitted_at)
     VALUES ($1, $2, $3, $4, $5, $6, NULL,
-            NULL, $8, NOW())
+            NULL, $7, NOW())
     ON CONFLICT (user_id, question_id) DO UPDATE SET
       submitted_answer = EXCLUDED.submitted_answer,
       is_correct = EXCLUDED.is_correct,
@@ -58,7 +58,7 @@ exports.submitAnswer = async (req, res) => {
       submitted_at = NOW()
     RETURNING id, submitted_answer, answer_status, marks_awarded, feedback, submitted_at, graded_at
   `, [req.session.user.id, question.id, answer.trim(), objective && isCorrect,
-      marksAwarded, feedback, false, status]);
+      marksAwarded, feedback, status]);
 
   res.json({
     saved: true,

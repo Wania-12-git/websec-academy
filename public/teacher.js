@@ -270,10 +270,12 @@
       marksLabel.textContent = 'Marks awarded';
 
       const marks = document.createElement('input');
-      marks.type = 'number';
-      marks.min = '0';
-      marks.max = String(item.max_marks);
-      marks.step = '1';
+      // Use a text field with digit-only validation so browsers cannot show
+      // fractional number-spinner increments such as 0.01.
+      marks.type = 'text';
+      marks.inputMode = 'numeric';
+      marks.pattern = '[0-9]+';
+      marks.autocomplete = 'off';
       marks.required = true;
 
       if (item.marks_awarded !== null) {
@@ -302,7 +304,8 @@
 
         if (
           marks.value.trim() === '' ||
-          !Number.isInteger(score) ||
+          !/^[0-9]+$/.test(marks.value.trim()) ||
+          !Number.isSafeInteger(score) ||
           score < 0 ||
           score > Number(item.max_marks)
         ) {

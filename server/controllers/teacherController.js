@@ -18,7 +18,18 @@ exports.getCatalog = async (req, res) => {
            COUNT(l.id)::int AS lesson_count
     FROM courses c
     LEFT JOIN lessons l ON l.course_id = c.id
-    WHERE c.teacher_id IS NULL OR c.teacher_id = $1
+    WHERE c.teacher_id IS NULL
+       OR c.teacher_id = $1
+       OR EXISTS (
+         SELECT 1
+         FROM lessons student_l
+         JOIN questions student_q ON student_q.lesson_id = student_l.id
+         JOIN answers student_a ON student_a.question_id = student_q.id
+         JOIN users student_u ON student_u.id = student_a.user_id
+         WHERE student_l.course_id = c.id
+           AND student_u.assigned_teacher_id = $1
+           AND student_u.role = 'student'
+       )
     GROUP BY c.id
     ORDER BY c.teacher_id NULLS FIRST, c.title
   `, [req.session.user.id]);
@@ -342,7 +353,7 @@ exports.gradeAnswer = async (req, res) => {
   const feedback = req.body?.feedback;
 
   if (
-    !Number.isFinite(marks) ||
+    !Number.isSafeInteger(marks) ||
     marks < 0 ||
     typeof feedback !== 'string' ||
     feedback.length > 3000

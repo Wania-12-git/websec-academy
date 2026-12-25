@@ -35,31 +35,30 @@ exports.submitAnswer = async (req, res) => {
     return res.status(400).json({ message: 'Choose True or False.' });
   }
 
-  const objective = ['multiple_choice', 'true_false'].includes(question.question_type);
-  const isCorrect = objective &&
-    String(answer.trim()).toLocaleLowerCase() === String(question.correct_answer || '').trim().toLocaleLowerCase();
-  const status = objective ? (isCorrect ? 'correct' : 'incorrect') : 'pending';
-  const marksAwarded = objective ? (isCorrect ? Number(question.max_marks) : 0) : null;
-  const feedback = objective ? String(question.explanation || '') : '';
+  // Every answer is graded by the student's assigned teacher.
+  const isCorrect = false;
+  const status = 'pending';
+  const marksAwarded = 0;
+  const feedback = '';
 
   const saved = await db.query(`
     INSERT INTO answers
       (user_id, question_id, submitted_answer, is_correct, marks_awarded, feedback,
        graded_by, graded_at, answer_status, submitted_at)
     VALUES ($1, $2, $3, $4, $5, $6, NULL,
-            CASE WHEN $7::boolean THEN NOW() ELSE NULL END, $8, NOW())
+            NULL, $8, NOW())
     ON CONFLICT (user_id, question_id) DO UPDATE SET
       submitted_answer = EXCLUDED.submitted_answer,
       is_correct = EXCLUDED.is_correct,
       marks_awarded = EXCLUDED.marks_awarded,
       feedback = EXCLUDED.feedback,
       graded_by = NULL,
-      graded_at = EXCLUDED.graded_at,
+      graded_at = NULL,
       answer_status = EXCLUDED.answer_status,
       submitted_at = NOW()
     RETURNING id, submitted_answer, answer_status, marks_awarded, feedback, submitted_at, graded_at
   `, [req.session.user.id, question.id, answer.trim(), objective && isCorrect,
-      marksAwarded, feedback, objective, status]);
+      marksAwarded, feedback, false, status]);
 
   res.json({
     saved: true,

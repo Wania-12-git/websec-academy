@@ -273,7 +273,7 @@
       marks.type = 'number';
       marks.min = '0';
       marks.max = String(item.max_marks);
-      marks.step = '0.01';
+      marks.step = '1';
       marks.required = true;
 
       if (item.marks_awarded !== null) {
@@ -302,12 +302,12 @@
 
         if (
           marks.value.trim() === '' ||
-          !Number.isFinite(score) ||
+          !Number.isInteger(score) ||
           score < 0 ||
           score > Number(item.max_marks)
         ) {
           showMessage(
-            `Enter a mark between 0 and ${item.max_marks}.`,
+            `Enter a whole-number mark between 0 and ${item.max_marks}.`,
             true
           );
           return;

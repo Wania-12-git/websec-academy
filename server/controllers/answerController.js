@@ -21,6 +21,7 @@ exports.submitAnswer = async (req, res) => {
     SELECT 1
     FROM users u
     WHERE u.id = $1 AND u.role = 'student'
+      AND u.assigned_teacher_id IS NOT NULL
       AND ($2::bigint IS NULL OR u.assigned_teacher_id = $2)
   `, [req.session.user.id, question.teacher_id]);
   if (!access.rowCount) {

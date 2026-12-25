@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   let csrfToken = null;
   let courses = [];
+  let submissionCourses = [];
 
   function showMessage(text, error = false) {
     $('teacher-message').textContent = text;
@@ -106,10 +107,12 @@
       course => course.title
     );
 
+    const catalog = await api('/api/teacher/catalog');
+    submissionCourses = catalog.courses || [];
     setOptions(
       $('submission-course'),
-      courses,
-      'All my courses',
+      submissionCourses,
+      'All courses with my students’ answers',
       course => course.title
     );
 

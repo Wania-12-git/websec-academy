@@ -89,7 +89,7 @@
     return value === null || value === undefined
       ? 'Not graded'
       : Number(value).toLocaleString(undefined, {
-          maximumFractionDigits: 2
+          maximumFractionDigits: 0
         });
   }
 
@@ -270,10 +270,11 @@
       marksLabel.textContent = 'Marks awarded';
 
       const marks = document.createElement('input');
-      marks.type = 'number';
-      marks.min = '0';
-      marks.max = String(item.max_marks);
-      marks.step = '0.01';
+      marks.type = 'text';
+      marks.inputMode = 'numeric';
+      marks.pattern = '[0-9]+';
+      marks.autocomplete = 'off';
+      marks.maxLength = String(item.max_marks).length;
       marks.required = true;
 
       if (item.marks_awarded !== null) {
@@ -302,7 +303,8 @@
 
         if (
           marks.value.trim() === '' ||
-          !Number.isFinite(score) ||
+          !/^[0-9]+$/.test(marks.value.trim()) ||
+          !Number.isSafeInteger(score) ||
           score < 0 ||
           score > Number(item.max_marks)
         ) {

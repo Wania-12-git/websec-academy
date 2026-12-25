@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   let csrfToken = null;
   let courses = [];
+  let submissionCourses = [];
 
   function showMessage(text, error = false) {
     $('teacher-message').textContent = text;
@@ -106,10 +107,12 @@
       course => course.title
     );
 
+    const catalog = await api('/api/teacher/catalog');
+    submissionCourses = catalog.courses || [];
     setOptions(
       $('submission-course'),
-      courses,
-      'All my courses',
+      submissionCourses,
+      'All courses with my students’ answers',
       course => course.title
     );
 
@@ -475,7 +478,7 @@
   async function start() {
     const session = await api('/api/auth/me');
 
-    if (!session.user || session.user.role !== 'teacher') {
+    if (!session.user || !['teacher', 'admin'].includes(session.user.role)) {
       location.replace('/index.html');
       return;
     }

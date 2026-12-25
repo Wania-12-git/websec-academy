@@ -324,8 +324,8 @@ exports.getSubmissions = async (req, res) => {
     JOIN questions q ON q.id = a.question_id
     JOIN lessons l ON l.id = q.lesson_id
     JOIN courses c ON c.id = l.course_id
-    WHERE c.teacher_id = $1
-      AND u.assigned_teacher_id = $1
+    WHERE u.assigned_teacher_id = $1
+      AND u.role = 'student'
       AND ($2::bigint IS NULL OR c.id = $2)
     ORDER BY a.submitted_at DESC, u.name, a.id
   `, [req.session.user.id, courseId]);
@@ -360,8 +360,8 @@ exports.gradeAnswer = async (req, res) => {
     JOIN lessons l ON l.id = q.lesson_id
     JOIN courses c ON c.id = l.course_id
     WHERE a.id = $1
-      AND c.teacher_id = $2
       AND u.assigned_teacher_id = $2
+      AND u.role = 'student'
   `, [req.params.answerId, req.session.user.id]);
 
   if (!answer.rowCount) {
@@ -435,8 +435,8 @@ exports.getAnalytics = async (req, res) => {
     JOIN questions q ON q.id = a.question_id
     JOIN lessons l ON l.id = q.lesson_id
     JOIN courses c ON c.id = l.course_id
-    WHERE c.teacher_id = $1
-      AND u.assigned_teacher_id = $1
+    WHERE u.assigned_teacher_id = $1
+      AND u.role = 'student'
   `, [req.session.user.id]);
 
   const students = await db.query(`

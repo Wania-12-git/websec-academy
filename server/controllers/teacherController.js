@@ -342,13 +342,13 @@ exports.gradeAnswer = async (req, res) => {
   const feedback = req.body?.feedback;
 
   if (
-    !Number.isFinite(marks) ||
+    !Number.isInteger(marks) ||
     marks < 0 ||
     typeof feedback !== 'string' ||
     feedback.length > 3000
   ) {
     return res.status(400).json({
-      message: 'Enter valid marks and feedback.'
+      message: 'Enter a whole-number mark and valid feedback.'
     });
   }
 

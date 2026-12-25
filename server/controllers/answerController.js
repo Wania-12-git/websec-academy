@@ -20,10 +20,10 @@ exports.submitAnswer = async (req, res) => {
   const access = await db.query(`
     SELECT 1
     FROM users u
-    WHERE u.id = $1 AND u.role = 'student'
+    WHERE u.id = $1
+      AND u.role = 'student'
       AND u.assigned_teacher_id IS NOT NULL
-      AND ($2::bigint IS NULL OR u.assigned_teacher_id = $2)
-  `, [req.session.user.id, question.teacher_id]);
+  `, [req.session.user.id]);
   if (!access.rowCount) {
     return res.status(403).json({ message: 'This course is not available to your student account.' });
   }

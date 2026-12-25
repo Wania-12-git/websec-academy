@@ -57,14 +57,12 @@ exports.submitAnswer = async (req, res) => {
       answer_status = EXCLUDED.answer_status,
       submitted_at = NOW()
     RETURNING id, submitted_answer, answer_status, marks_awarded, feedback, submitted_at, graded_at
-  `, [req.session.user.id, question.id, answer.trim(), objective && isCorrect,
+  `, [req.session.user.id, question.id, answer.trim(), isCorrect,
       marksAwarded, feedback, status]);
 
   res.json({
     saved: true,
-    message: objective
-      ? 'Your quiz answer has been checked.'
-      : 'Your answer has been submitted. Your teacher will grade it.',
+    message: 'Your answer has been submitted. Your assigned teacher will grade it.',
     submission: saved.rows[0],
     maxMarks: question.max_marks
   });

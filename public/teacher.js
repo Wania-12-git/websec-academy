@@ -270,7 +270,7 @@
       marks.type = 'number';
       marks.min = '0';
       marks.max = String(item.max_marks);
-      marks.step = '0.01';
+      marks.step = '0';
       marks.required = true;
 
       if (item.marks_awarded !== null) {

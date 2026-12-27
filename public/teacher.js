@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   let csrfToken = null;
   let courses = [];
+  let submissionCourses = [];
 
   function showMessage(text, error = false) {
     $('teacher-message').textContent = text;
@@ -106,10 +107,12 @@
       course => course.title
     );
 
+    const catalog = await api('/api/teacher/catalog');
+    submissionCourses = catalog.courses || [];
     setOptions(
       $('submission-course'),
-      courses,
-      'All my courses',
+      submissionCourses,
+      'All courses with my students’ answers',
       course => course.title
     );
 
@@ -268,9 +271,9 @@
 
       const marks = document.createElement('input');
       marks.type = 'number';
-      marks.min = '0';
+      marks.min = '1';
       marks.max = String(item.max_marks);
-      marks.step = '0';
+      marks.step = '1';
       marks.required = true;
 
       if (item.marks_awarded !== null) {
@@ -294,48 +297,59 @@
       save.className = 'button primary';
       save.textContent = 'Save grade';
 
-      save.addEventListener('click', async () => {
-        const score = Number(marks.value);
+      
+save.addEventListener('click', async () => {
+  
+  const score = Number(marks.value);
 
-        if (
-          marks.value.trim() === '' ||
-          !Number.isFinite(score) ||
-          score < 0 ||
-          score > Number(item.max_marks)
-        ) {
-          showMessage(
-            `Enter a mark between 0 and ${item.max_marks}.`,
-            true
-          );
-          return;
-        }
+  if (
+    marks.value.trim() === '' ||
+    !Number.isInteger(score) ||
+    score < 0 ||
+    score > Number(item.max_marks)
+  ) {
+    showMessage(
+      `Enter a whole-number mark between 0 and ${item.max_marks}.`,
+      true
+    );
+    return;
+  }
 
-        save.disabled = true;
+  save.disabled = true;
+  save.textContent = 'Saving...';
 
-        try {
-          await api(
-            `/api/teacher/answers/${item.answer_id}/grade`,
-            {
-              method: 'PATCH',
-              body: JSON.stringify({
-                marks: score,
-                feedback: feedback.value
-              })
-            }
-          );
+  try {
+    await api(
+      `/api/teacher/answers/${item.answer_id}/grade`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify({
+          marks: score,
+          feedback: feedback.value
+        })
+      }
+    );
 
-          showMessage('Grade and feedback saved.');
+    showMessage('Grade and feedback saved successfully.');
 
-          await Promise.all([
-            loadSubmissions(),
-            loadAnalytics()
-          ]);
-        } catch (error) {
-          showMessage(error.message, true);
-        } finally {
-          save.disabled = false;
-        }
-      });
+    await Promise.all([
+      loadSubmissions(),
+      loadAnalytics()
+    ]);
+
+  } catch (error) {
+    showMessage(`Could not save grade: ${error.message}`, true);
+    save.textContent = 'Try Again';
+
+  } finally {
+    save.disabled = false;
+
+    if (save.textContent === 'Saving...') {
+      save.textContent = 'Save Grade';
+    }
+  }
+});
+
 
       card.append(
         heading,
@@ -475,7 +489,7 @@
   async function start() {
     const session = await api('/api/auth/me');
 
-    if (!session.user || session.user.role !== 'teacher') {
+    if (!session.user || !['teacher', 'admin'].includes(session.user.role)) {
       location.replace('/index.html');
       return;
     }

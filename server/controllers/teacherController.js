@@ -1,4 +1,3 @@
-
 const db = require('../config/database');
 
 const validText = (value, max) =>
@@ -290,13 +289,16 @@ exports.createQuestion = async (req, res) => {
   res.status(201).json({ question: result.rows[0] });
 };
 
+
 exports.getSubmissions = async (req, res) => {
   const courseId = req.query.courseId
     ? String(req.query.courseId)
     : null;
 
   if (courseId && !validId(courseId)) {
-    return res.status(400).json({ message: 'Invalid course filter.' });
+    return res.status(400).json({
+      message: 'Invalid course filter.'
+    });
   }
 
   const result = await db.query(`
@@ -320,18 +322,27 @@ exports.getSubmissions = async (req, res) => {
       c.id AS course_id,
       c.title AS course_title
     FROM answers a
-    JOIN users u ON u.id = a.user_id AND u.role = 'student'
-    JOIN questions q ON q.id = a.question_id
-    JOIN lessons l ON l.id = q.lesson_id
-    JOIN courses c ON c.id = l.course_id
-    WHERE c.teacher_id = $1
-      AND u.assigned_teacher_id = $1
+    JOIN users u
+      ON u.id = a.user_id
+      AND u.role = 'student'
+    JOIN questions q
+      ON q.id = a.question_id
+    JOIN lessons l
+      ON l.id = q.lesson_id
+    JOIN courses c
+      ON c.id = l.course_id
+    WHERE u.assigned_teacher_id = $1
+      AND (
+        c.teacher_id IS NULL
+        OR c.teacher_id = $1
+      )
       AND ($2::bigint IS NULL OR c.id = $2)
     ORDER BY a.submitted_at DESC, u.name, a.id
   `, [req.session.user.id, courseId]);
 
   res.json({ submissions: result.rows });
 };
+
 
 exports.gradeAnswer = async (req, res) => {
   if (!validId(req.params.answerId)) {
@@ -342,8 +353,9 @@ exports.gradeAnswer = async (req, res) => {
   const feedback = req.body?.feedback;
 
   if (
-    !Number.isFinite(marks) ||
-    marks < 0 ||
+    !Number.isInteger(marks) ||
+    marks < 1 ||
+    marks > 100 || // Assuming a maximum of 100 marks
     typeof feedback !== 'string' ||
     feedback.length > 3000
   ) {
@@ -360,7 +372,10 @@ exports.gradeAnswer = async (req, res) => {
     JOIN lessons l ON l.id = q.lesson_id
     JOIN courses c ON c.id = l.course_id
     WHERE a.id = $1
-      AND c.teacher_id = $2
+      AND (
+        c.teacher_id IS NULL
+        OR c.teacher_id = $2
+)
       AND u.assigned_teacher_id = $2
   `, [req.params.answerId, req.session.user.id]);
 
@@ -409,46 +424,44 @@ exports.gradeAnswer = async (req, res) => {
   });
 };
 
+
 exports.getAnalytics = async (req, res) => {
-  const courses = await db.query(`
-    SELECT c.id, c.title,
-           COUNT(DISTINCT l.id)::int AS lesson_count
-    FROM courses c
-    LEFT JOIN lessons l ON l.course_id = c.id
-    WHERE c.teacher_id = $1
-    GROUP BY c.id
-    ORDER BY c.title
-  `, [req.session.user.id]);
+  const teacherId = req.session.user.id;
 
-  const submissions = await db.query(`
-    SELECT
-      COUNT(*)::int AS total_submissions,
-      COUNT(*) FILTER (
-        WHERE a.answer_status = 'pending'
-      )::int AS pending_submissions,
-      COUNT(*) FILTER (
-        WHERE a.answer_status IN ('correct', 'partial', 'incorrect')
-      )::int AS graded_submissions,
-      COALESCE(AVG(a.marks_awarded), 0)::numeric AS average_mark
-    FROM answers a
-    JOIN users u ON u.id = a.user_id AND u.role = 'student'
-    JOIN questions q ON q.id = a.question_id
-    JOIN lessons l ON l.id = q.lesson_id
-    JOIN courses c ON c.id = l.course_id
-    WHERE c.teacher_id = $1
-      AND u.assigned_teacher_id = $1
-  `, [req.session.user.id]);
+  const [courses, submissions] = await Promise.all([
+    db.query(`
+      SELECT COUNT(*)::int AS total_courses
+      FROM courses
+      WHERE teacher_id = $1
+    `, [teacherId]),
 
-  const students = await db.query(`
-    SELECT COUNT(*)::int AS student_count
-    FROM users
-    WHERE assigned_teacher_id = $1
-      AND role = 'student'
-  `, [req.session.user.id]);
+    db.query(`
+      SELECT
+        COUNT(*)::int AS total_submissions,
+        COUNT(*) FILTER (
+          WHERE a.answer_status = 'pending'
+        )::int AS pending_submissions,
+        COUNT(*) FILTER (
+          WHERE a.answer_status IN ('correct', 'partial', 'incorrect')
+        )::int AS graded_submissions,
+        COALESCE(AVG(a.marks_awarded), 0)::numeric AS average_mark
+      FROM answers a
+      JOIN users u
+        ON u.id = a.user_id
+        AND u.role = 'student'
+      JOIN questions q ON q.id = a.question_id
+      JOIN lessons l ON l.id = q.lesson_id
+      JOIN courses c ON c.id = l.course_id
+      WHERE u.assigned_teacher_id = $1
+        AND (
+          c.teacher_id IS NULL
+          OR c.teacher_id = $1
+        )
+    `, [teacherId])
+  ]);
 
   res.json({
-    classes: courses.rows,
-    studentCount: students.rows[0].student_count,
+    courses: courses.rows[0],
     submissions: submissions.rows[0]
   });
 };

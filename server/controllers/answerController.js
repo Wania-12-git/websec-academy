@@ -34,8 +34,6 @@ exports.submitAnswer = async (req, res) => {
         q.id,
         q.max_marks,
         q.question_type,
-        q.correct_answer,
-        q.explanation,
         q.options,
         c.teacher_id
       FROM questions q
@@ -46,6 +44,7 @@ exports.submitAnswer = async (req, res) => {
 
     if (!questionResult.rowCount) {
       await client.query('ROLLBACK');
+
       return res.status(404).json({
         message: 'Question not found.'
       });
@@ -53,11 +52,15 @@ exports.submitAnswer = async (req, res) => {
 
     const question = questionResult.rows[0];
 
+    // Students must have an assigned teacher.
+    // For teacher-owned courses, the assigned teacher must own the course.
+    // Global courses are available to students with an assigned teacher.
     const access = await client.query(`
       SELECT 1
       FROM users
       WHERE id = $1
         AND role = 'student'
+        AND assigned_teacher_id IS NOT NULL
         AND (
           $2::bigint IS NULL
           OR assigned_teacher_id = $2
@@ -66,6 +69,7 @@ exports.submitAnswer = async (req, res) => {
 
     if (!access.rowCount) {
       await client.query('ROLLBACK');
+
       return res.status(403).json({
         message: 'This course is not available to your student account.'
       });
@@ -80,6 +84,7 @@ exports.submitAnswer = async (req, res) => {
       !options.some(option => String(option) === submittedAnswer)
     ) {
       await client.query('ROLLBACK');
+
       return res.status(400).json({
         message: 'Choose one of the listed answer options.'
       });
@@ -90,33 +95,19 @@ exports.submitAnswer = async (req, res) => {
       !['True', 'False'].includes(submittedAnswer)
     ) {
       await client.query('ROLLBACK');
+
       return res.status(400).json({
         message: 'Choose True or False.'
       });
     }
 
-    const objective = [
-      'multiple_choice',
-      'true_false'
-    ].includes(question.question_type);
+    // All answers are manually graded by the assigned teacher.
+    const isCorrect = false;
+    const marksAwarded = 0;
+    const feedback = '';
+    const status = 'pending';
 
-    const isCorrect = objective &&
-      submittedAnswer.toLowerCase() ===
-      String(question.correct_answer || '').trim().toLowerCase();
-
-    const status = objective
-      ? (isCorrect ? 'correct' : 'incorrect')
-      : 'pending';
-
-    const marksAwarded = objective
-    ? (isCorrect ? Number(question.max_marks) : 0)
-    : 0;
-
-    const feedback = objective
-      ? String(question.explanation || '')
-      : '';
-
-    // Update an existing submission first.
+    // Update an existing submission rather than creating duplicates.
     const existing = await client.query(`
       SELECT id
       FROM answers
@@ -136,10 +127,10 @@ exports.submitAnswer = async (req, res) => {
             marks_awarded = $3,
             feedback = $4,
             graded_by = NULL,
-            graded_at = CASE WHEN $5::boolean THEN NOW() ELSE NULL END,
-            answer_status = $6,
+            graded_at = NULL,
+            answer_status = $5,
             submitted_at = NOW()
-        WHERE id = $7
+        WHERE id = $6
         RETURNING
           id,
           submitted_answer,
@@ -150,10 +141,9 @@ exports.submitAnswer = async (req, res) => {
           graded_at
       `, [
         submittedAnswer,
-        objective ? isCorrect : false,
+        isCorrect,
         marksAwarded,
         feedback,
-        objective,
         status,
         existing.rows[0].id
       ]);
@@ -173,10 +163,7 @@ exports.submitAnswer = async (req, res) => {
         )
         VALUES (
           $1, $2, $3, $4, $5, $6,
-          NULL,
-          CASE WHEN $7::boolean THEN NOW() ELSE NULL END,
-          $8,
-          NOW()
+          NULL, NULL, $7, NOW()
         )
         RETURNING
           id,
@@ -190,10 +177,9 @@ exports.submitAnswer = async (req, res) => {
         studentId,
         question.id,
         submittedAnswer,
-        objective ? isCorrect : false,
+        isCorrect,
         marksAwarded,
         feedback,
-        objective,
         status
       ]);
     }
@@ -202,9 +188,7 @@ exports.submitAnswer = async (req, res) => {
 
     return res.json({
       saved: true,
-      message: objective
-        ? 'Your quiz answer has been checked.'
-        : 'Your answer has been submitted. Your teacher will grade it.',
+      message: 'Your answer has been submitted. Your assigned teacher will grade it.',
       submission: saved.rows[0],
       maxMarks: question.max_marks
     });

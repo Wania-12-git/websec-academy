@@ -287,7 +287,7 @@ exports.getUsers = async (req, res) => {
     FROM users u
     LEFT JOIN users t
       ON t.id = u.assigned_teacher_id
-      AND t.role = 'teacher'
+      AND t.role IN ('teacher', 'admin')
     ORDER BY
       CASE u.role
         WHEN 'admin' THEN 0
@@ -305,7 +305,7 @@ exports.getTeachers = async (req, res) => {
   const result = await db.query(`
     SELECT id, name, email
     FROM users
-    WHERE role = 'teacher'
+    WHERE role IN ('teacher', 'admin')
     ORDER BY name, id
   `);
 
@@ -342,7 +342,7 @@ exports.assignTeacher = async (req, res) => {
 
   if (teacherId !== null && teacherId !== '') {
     const teacher = await db.query(
-      "SELECT id FROM users WHERE id = $1 AND role = 'teacher'",
+      "SELECT id FROM users WHERE id = $1 AND role IN ('teacher', 'admin')",
       [teacherId]
     );
 

@@ -23,7 +23,6 @@ exports.submitAnswer = async (req, res) => {
   try {
     await client.query('BEGIN');
 
-    // Prevent simultaneous submissions for the same question and student.
     await client.query(
       'SELECT pg_advisory_xact_lock(hashtextextended($1, 0))',
       [`${studentId}:${questionId}`]
@@ -44,7 +43,6 @@ exports.submitAnswer = async (req, res) => {
 
     if (!questionResult.rowCount) {
       await client.query('ROLLBACK');
-
       return res.status(404).json({
         message: 'Question not found.'
       });
@@ -52,9 +50,6 @@ exports.submitAnswer = async (req, res) => {
 
     const question = questionResult.rows[0];
 
-    // Students must have an assigned teacher.
-    // For teacher-owned courses, the assigned teacher must own the course.
-    // Global courses are available to students with an assigned teacher.
     const access = await client.query(`
       SELECT 1
       FROM users
@@ -69,7 +64,6 @@ exports.submitAnswer = async (req, res) => {
 
     if (!access.rowCount) {
       await client.query('ROLLBACK');
-
       return res.status(403).json({
         message: 'This course is not available to your student account.'
       });
@@ -84,7 +78,6 @@ exports.submitAnswer = async (req, res) => {
       !options.some(option => String(option) === submittedAnswer)
     ) {
       await client.query('ROLLBACK');
-
       return res.status(400).json({
         message: 'Choose one of the listed answer options.'
       });
@@ -95,7 +88,6 @@ exports.submitAnswer = async (req, res) => {
       !['True', 'False'].includes(submittedAnswer)
     ) {
       await client.query('ROLLBACK');
-
       return res.status(400).json({
         message: 'Choose True or False.'
       });
@@ -107,7 +99,6 @@ exports.submitAnswer = async (req, res) => {
     const feedback = '';
     const status = 'pending';
 
-    // Update an existing submission rather than creating duplicates.
     const existing = await client.query(`
       SELECT id
       FROM answers

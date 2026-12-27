@@ -89,7 +89,7 @@
     return value === null || value === undefined
       ? 'Not graded'
       : Number(value).toLocaleString(undefined, {
-          maximumFractionDigits: 2
+          maximumFractionDigits: 0
         });
   }
 
@@ -270,11 +270,11 @@
       marksLabel.textContent = 'Marks awarded';
 
       const marks = document.createElement('input');
-      marks.type = 'number';
-      marks.min = '1';
-      marks.max = String(item.max_marks);
-      marks.step = '1';
-      marks.required = true;
+        marks.type = 'number';
+        marks.min = '0';
+        marks.max = String(item.max_marks);
+        marks.step = '1';
+        marks.required = true;
 
       if (item.marks_awarded !== null) {
         marks.value = item.marks_awarded;
@@ -299,7 +299,6 @@
 
       
 save.addEventListener('click', async () => {
-  
   const score = Number(marks.value);
 
   if (
@@ -319,16 +318,13 @@ save.addEventListener('click', async () => {
   save.textContent = 'Saving...';
 
   try {
-    await api(
-      `/api/teacher/answers/${item.answer_id}/grade`,
-      {
-        method: 'PATCH',
-        body: JSON.stringify({
-          marks: score,
-          feedback: feedback.value
-        })
-      }
-    );
+    await api(`/api/teacher/answers/${item.answer_id}/grade`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        marks: score,
+        feedback: feedback.value
+      })
+    });
 
     showMessage('Grade and feedback saved successfully.');
 
@@ -336,11 +332,9 @@ save.addEventListener('click', async () => {
       loadSubmissions(),
       loadAnalytics()
     ]);
-
   } catch (error) {
     showMessage(`Could not save grade: ${error.message}`, true);
     save.textContent = 'Try Again';
-
   } finally {
     save.disabled = false;
 

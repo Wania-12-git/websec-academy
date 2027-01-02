@@ -34,11 +34,11 @@ exports.submit = async (req, res) => {
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail) ||
     messageSubject.length < 3 ||
     messageSubject.length > 160 ||
-    messageBody.length < 10 ||
-    messageBody.length > 5000
+    messageBody.length < 1 ||
+    messageBody.length > 100000
   ) {
     return res.status(400).json({
-      message: 'Check your name, email, subject, and message. The message must be 10–5,000 characters.'
+      message: 'Check your name, email, subject, and message. The message must be 1-100000 characters.'
     });
   }
 

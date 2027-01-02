@@ -28,7 +28,7 @@
       <form id="contact-form" class="auth-form">
         <label>
           Your name
-          <input name="name" required maxlength="100">
+          <input name="name" type="text" required maxlength="100">
         </label>
 
         <label>
@@ -38,7 +38,7 @@
 
         <label>
           Subject
-          <input name="subject" required maxlength="160">
+          <input name="subject" type="text" required maxlength="160">
         </label>
 
         <label>
@@ -46,10 +46,21 @@
           <textarea name="message" rows="7" required maxlength="5000"></textarea>
         </label>
 
-        <button class="button primary" type="submit">Send message</button>
+        <button
+          id="contact-submit"
+          class="button primary"
+          type="submit"
+        >
+          Send message
+        </button>
       </form>
 
-      <p id="contact-message" class="message" role="status"></p>
+      <p
+        id="contact-status"
+        class="message"
+        role="status"
+        aria-live="polite"
+      ></p>
     </section>
   </main>
 

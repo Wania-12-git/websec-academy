@@ -21,8 +21,6 @@
     "validate": "^5.2.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12",
     "nodemon": "^3.1.9"
   }
 }

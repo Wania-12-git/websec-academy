@@ -28,6 +28,7 @@ app.use('/api/progress', require('./routes/progressRoutes'));
 app.use('/api/student', require('./routes/studentRoutes'));
 app.use('/api/teacher', require('./routes/teacherRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
+app.use('/api/contact', require('./routes/contactRoutes'));
 
 app.use(express.static(path.join(__dirname, '../public')));
 

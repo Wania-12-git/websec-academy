@@ -1,23 +1,10 @@
-const router = require('express').Router();
-const rateLimit = require('express-rate-limit');
 
-const asyncHandler = require('../middleware/asyncHandler');
-const contact = require('../controllers/contactController');
+const express = require('express');
+const contactController = require('../controllers/contactController');
 
-const contactLimit = rateLimit({
-  windowMs: 2 * 60 * 1000,
-  limit: 5,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    message: 'Too many messages were submitted. Please wait 2 minutes and try again.'
-  }
-});
+const router = express.Router();
 
-router.post(
-  '/',
-  contactLimit,
-  asyncHandler(contact.submit)
-);
+// Submit a contact message
+router.post('/', contactController.submit);
 
 module.exports = router;
